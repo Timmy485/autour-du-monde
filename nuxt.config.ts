@@ -1,6 +1,11 @@
 import config, { app } from "./app.config";
 
-const siteUrl = process.env.NUXT_PUBLIC_SITE_URL || "http://localhost:3000";
+// Explicit env var first, then Netlify's built-in production URL, then the live domain.
+// Never fall back to localhost: this value is baked into canonical/hreflang/sitemap at build time.
+const siteUrl =
+  process.env.NUXT_PUBLIC_SITE_URL ||
+  process.env.URL ||
+  "https://autourdumondeconsult.com";
 
 const modules = [
   "@nuxtjs/tailwindcss",
@@ -58,7 +63,7 @@ export default defineNuxtConfig({
     baseUrl: siteUrl,
     locales: [
       { code: "en", language: "en", name: "English", file: "en.json" },
-      { code: "fr", language: "fr-FR", name: "Français", file: "fr.json" },
+      { code: "fr", language: "fr", name: "Français", file: "fr.json" },
     ],
     defaultLocale: "en",
     strategy: "prefix_except_default",

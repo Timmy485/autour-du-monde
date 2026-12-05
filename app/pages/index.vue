@@ -11,7 +11,7 @@
 </template>
 
 <script setup lang="ts">
-const { t, locale } = useI18n();
+const { t } = useI18n();
 const site = useSiteConfig();
 const siteUrl = site.url.replace(/\/$/, "");
 const ogImage = `${siteUrl}/images/og-image.jpg`;
@@ -46,6 +46,13 @@ const structuredData = computed(() => ({
   image: ogImage,
   email: "autourdumondeconsult@gmail.com",
   telephone: "+33627475218",
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "customer service",
+    telephone: "+33627475218",
+    email: "autourdumondeconsult@gmail.com",
+    availableLanguage: ["en", "fr"],
+  },
   address: {
     "@type": "PostalAddress",
     streetAddress: "4 Rue Ferdinand Laulanie",
@@ -58,8 +65,6 @@ const structuredData = computed(() => ({
     { "@type": "Country", name: "France" },
     { "@type": "Country", name: "Ghana" },
   ],
-  availableLanguage: ["en", "fr"],
-  inLanguage: locale.value,
   founder: { "@type": "Person", name: "Anthony Osei-Agyei" },
   sameAs: ["https://www.instagram.com/autourdumonde_consult"],
   hasOfferCatalog: {
