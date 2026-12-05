@@ -1,5 +1,12 @@
 import config, { app } from "./app.config";
 
+// Explicit env var first, then Netlify's built-in production URL, then the live domain.
+// Never fall back to localhost: this value is baked into canonical/hreflang/sitemap at build time.
+const siteUrl =
+  process.env.NUXT_PUBLIC_SITE_URL ||
+  process.env.URL ||
+  "https://autourdumondeconsult.com";
+
 const modules = [
   "@nuxtjs/tailwindcss",
   "@nuxt/eslint",
@@ -45,10 +52,18 @@ export default defineNuxtConfig({
   eslint: {
     checker: true,
   },
+  // Used by sitemap, robots, canonical and hreflang tags.
+  // Set NUXT_PUBLIC_SITE_URL to the live domain (e.g. https://example.com) at build time.
+  site: {
+    url: siteUrl,
+    name: "Autour du Monde Consult",
+    defaultLocale: "en",
+  },
   i18n: {
+    baseUrl: siteUrl,
     locales: [
-      { code: "en", iso: "en-US", name: "English", file: "en.json" },
-      { code: "fr", iso: "fr-FR", name: "Français", file: "fr.json" },
+      { code: "en", language: "en", name: "English", file: "en.json" },
+      { code: "fr", language: "fr", name: "Français", file: "fr.json" },
     ],
     defaultLocale: "en",
     strategy: "prefix_except_default",
