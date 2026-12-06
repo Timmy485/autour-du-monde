@@ -104,12 +104,29 @@
             <!-- Error message -->
             <div
               v-if="submitStatus === 'error'"
+              role="alert"
               class="mb-6 p-4 rounded bg-red-50 border border-red-200 text-red-700"
             >
-              {{ errorMessage }}
+              {{ $t(errorKey) }}
             </div>
 
             <form class="grid grid-cols-1 gap-6" @submit.prevent="handleSubmit">
+              <!-- Honeypot: hidden from people and screen readers; bots fill it in -->
+              <div
+                aria-hidden="true"
+                class="absolute -left-[10000px] top-auto size-px overflow-hidden"
+              >
+                <label for="website">Website</label>
+                <input
+                  id="website"
+                  v-model="formData.website"
+                  type="text"
+                  name="website"
+                  tabindex="-1"
+                  autocomplete="off"
+                >
+              </div>
+
               <!-- Full name -->
               <div>
                 <label for="fullName" class="form-label"
@@ -119,6 +136,8 @@
                   id="fullName"
                   v-model="formData.fullName"
                   type="text"
+                  maxlength="100"
+                  autocomplete="name"
                   :placeholder="$t('contact.form.fullNamePlaceholder')"
                   class="form-input"
                   required
@@ -135,6 +154,8 @@
                   id="email"
                   v-model="formData.email"
                   type="email"
+                  maxlength="254"
+                  autocomplete="email"
                   :placeholder="$t('contact.form.emailPlaceholder')"
                   class="form-input"
                   required
@@ -151,6 +172,8 @@
                   id="phone"
                   v-model="formData.phone"
                   type="tel"
+                  maxlength="30"
+                  autocomplete="tel"
                   :placeholder="$t('contact.form.phonePlaceholder')"
                   class="form-input"
                   :disabled="isSubmitting"
@@ -187,6 +210,7 @@
                   id="message"
                   v-model="formData.message"
                   rows="4"
+                  maxlength="3000"
                   :placeholder="$t('contact.form.messagePlaceholder')"
                   class="form-input resize-none"
                   required
@@ -226,16 +250,17 @@ const formData = reactive({
   phone: "",
   service: "",
   message: "",
+  website: "", // honeypot
 });
 
 const isSubmitting = ref(false);
 const submitStatus = ref<"idle" | "success" | "error">("idle");
-const errorMessage = ref("");
+// i18n key, so the message follows the current language.
+const errorKey = ref<"contact.error" | "contact.rateLimited">("contact.error");
 
 const handleSubmit = async () => {
   isSubmitting.value = true;
   submitStatus.value = "idle";
-  errorMessage.value = "";
 
   try {
     await $fetch("/api/contact", {
@@ -251,6 +276,7 @@ const handleSubmit = async () => {
     formData.phone = "";
     formData.service = "";
     formData.message = "";
+    formData.website = "";
 
     // Hide success message after 5 seconds
     setTimeout(() => {
@@ -258,9 +284,9 @@ const handleSubmit = async () => {
     }, 5000);
   } catch (error: unknown) {
     submitStatus.value = "error";
-    const err = error as { data?: { message?: string } };
-    errorMessage.value =
-      err.data?.message || "Failed to send message. Please try again later.";
+    const err = error as { statusCode?: number; response?: { status?: number } };
+    const status = err.statusCode ?? err.response?.status;
+    errorKey.value = status === 429 ? "contact.rateLimited" : "contact.error";
   } finally {
     isSubmitting.value = false;
   }
