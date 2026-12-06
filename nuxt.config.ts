@@ -25,6 +25,18 @@ const modules = [
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
   modules,
+  app: {
+    head: {
+      link: [
+        // Google needs a favicon that is a multiple of 48px; .ico carries 16/32/48
+        { rel: "icon", type: "image/x-icon", href: "/favicon.ico", sizes: "48x48" },
+        { rel: "icon", type: "image/png", href: "/favicon-96x96.png", sizes: "96x96" },
+        { rel: "apple-touch-icon", href: "/apple-touch-icon.png", sizes: "180x180" },
+        { rel: "manifest", href: "/site.webmanifest" },
+      ],
+      meta: [{ name: "theme-color", content: "#1E88E5" }],
+    },
+  },
   // image: {
   //   provider: "ipx",
   // },
