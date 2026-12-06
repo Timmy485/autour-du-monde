@@ -17,7 +17,9 @@
     "title": "Votre passerelle vers les voyages internationaux et les solutions juridiques",
     "subtitle": "Accompagnement expert en visas, immigration et formalités de voyage.",
     "cta": "Commencer dès aujourd’hui",
-    "cta2": "Découvrir comment nous aidons"
+    "cta2": "Découvrir comment nous aidons",
+    "whatsapp": "Écrivez-nous sur WhatsApp",
+    "whatsappAria": "Écrivez-nous sur WhatsApp (s’ouvre dans un nouvel onglet)"
   },
   "about": {
     "title": "Votre parcours, notre expertise.",
@@ -134,6 +136,8 @@
     "title": "Entrez en contact avec notre équipe de consultants",
     "description": "Des visas aux documents de voyage essentiels, nous sommes là pour simplifier chaque étape. Contactez-nous et laissez notre équipe gérer les démarches pendant que vous vous concentrez sur votre projet.",
     "contactVia": "Vous pouvez également nous contacter via",
+    "whatsapp": "Écrivez-nous sur WhatsApp",
+    "whatsappAria": "Écrivez-nous sur WhatsApp (s’ouvre dans un nouvel onglet)",
     "form": {
       "fullName": "Nom complet",
       "fullNamePlaceholder": "Jean Dupont",
@@ -163,6 +167,8 @@
     "followUs": "Suivez-nous",
     "rights": "Tous droits réservés.",
     "cta": "Nous contacter",
-    "copyright": "Copyright©"
+    "copyright": "Copyright©",
+    "contactTitle": "Nous contacter",
+    "whatsappAria": "WhatsApp : écrivez-nous (s’ouvre dans un nouvel onglet)"
   }
 }

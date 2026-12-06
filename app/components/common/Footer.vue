@@ -39,6 +39,46 @@
         <CommonNavLink to="/faq" theme="footer">FAQ</CommonNavLink>
       </nav> -->
 
+      <!-- Contact details: keep in sync with the JSON-LD (both read CONTACT) -->
+      <address class="not-italic text-sm">
+        <p class="font-semibold mb-2">{{ $t("footer.contactTitle") }}</p>
+        <ul
+          class="flex flex-col gap-1 md:flex-row md:flex-wrap md:items-center md:gap-x-8"
+        >
+          <li class="flex min-h-11 items-center opacity-90">
+            {{ CONTACT.address.streetAddress }},
+            {{ CONTACT.address.postalCode }}
+            {{ CONTACT.address.addressLocality }}, France
+          </li>
+          <li>
+            <a
+              :href="`tel:${CONTACT.phone}`"
+              class="inline-flex min-h-11 items-center hover:underline underline-offset-4"
+              >{{ CONTACT.phoneDisplay }}</a
+            >
+          </li>
+          <li>
+            <a
+              :href="`mailto:${CONTACT.email}`"
+              class="inline-flex min-h-11 items-center break-all hover:underline underline-offset-4"
+              >{{ CONTACT.email }}</a
+            >
+          </li>
+          <li>
+            <a
+              :href="CONTACT.whatsappUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              :aria-label="$t('footer.whatsappAria')"
+              class="inline-flex min-h-11 items-center gap-2 hover:underline underline-offset-4"
+            >
+              <IconsWhatsapp :size="20" />
+              WhatsApp
+            </a>
+          </li>
+        </ul>
+      </address>
+
       <!-- Divider -->
       <div class="my-10 h-px bg-base-white/30" />
 
@@ -53,12 +93,13 @@
         </span>
 
         <!-- Socials -->
-        <div class="flex gap-6">
+        <div class="flex gap-2">
           <a
             target="_blank"
+            rel="noopener noreferrer"
             href="https://www.instagram.com/autourdumonde_consult?igsh=MW45cjY5eWRkaThmYQ=="
             aria-label="Instagram"
-            class="hover:opacity-80"
+            class="flex size-11 items-center justify-center hover:opacity-80"
           >
             <IconsInstagram />
           </a>
@@ -67,3 +108,7 @@
     </div>
   </footer>
 </template>
+
+<script setup lang="ts">
+import { CONTACT } from "~/libs/constant/contact";
+</script>

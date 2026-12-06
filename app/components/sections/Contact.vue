@@ -19,34 +19,62 @@
           </p>
 
           <!-- Contact details -->
-          <ul class="mt-4 space-y-4">
-            <li class="flex items-center gap-3 text-secondary-700">
-              <span
-                class="flex size-10 p-2 items-center justify-center rounded-full border"
+          <ul class="mt-4 space-y-2">
+            <li>
+              <a
+                :href="`mailto:${CONTACT.email}`"
+                class="inline-flex min-h-11 items-center gap-3 text-secondary-700 hover:text-primary-600 break-all"
               >
-                <IconsMail />
-              </span>
-              <span>autourdumondeconsult@gmail.com</span>
+                <span
+                  class="flex size-10 shrink-0 p-2 items-center justify-center rounded-full border"
+                >
+                  <IconsMail />
+                </span>
+                <span>{{ CONTACT.email }}</span>
+              </a>
             </li>
 
-            <li class="flex items-center gap-3 text-secondary-700">
-              <span
-                class="flex size-10 p-2 items-center justify-center rounded-full border"
+            <li>
+              <a
+                :href="`tel:${CONTACT.phone}`"
+                class="inline-flex min-h-11 items-center gap-3 text-secondary-700 hover:text-primary-600"
               >
-                <IconsPhone />
-              </span>
-              <span>0033627475218</span>
+                <span
+                  class="flex size-10 shrink-0 p-2 items-center justify-center rounded-full border"
+                >
+                  <IconsPhone />
+                </span>
+                <span>{{ CONTACT.phoneDisplay }}</span>
+              </a>
+            </li>
+
+            <li>
+              <a
+                :href="CONTACT.whatsappUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                :aria-label="$t('contact.whatsappAria')"
+                class="inline-flex min-h-11 items-center gap-3 text-secondary-700 hover:text-primary-600"
+              >
+                <span
+                  class="flex size-10 shrink-0 p-2 items-center justify-center rounded-full border text-[#06122A]"
+                >
+                  <IconsWhatsapp />
+                </span>
+                <span>{{ $t("contact.whatsapp") }}</span>
+              </a>
             </li>
 
             <li class="flex items-start gap-3 text-secondary-700">
               <span
-                class="flex size-10 p-2 items-center justify-center rounded-full border"
+                class="flex size-10 shrink-0 p-2 items-center justify-center rounded-full border"
               >
                 <IconsLocation />
               </span>
-              <span>
-                4 Rue Ferdinand Laulanie,<br >
-                31100, Toulouse
+              <span class="pt-2">
+                {{ CONTACT.address.streetAddress }},<br >
+                {{ CONTACT.address.postalCode }}
+                {{ CONTACT.address.addressLocality }}
               </span>
             </li>
           </ul>
@@ -190,6 +218,8 @@
 </template>
 
 <script setup lang="ts">
+import { CONTACT } from "~/libs/constant/contact";
+
 const formData = reactive({
   fullName: "",
   email: "",

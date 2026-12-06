@@ -16,7 +16,9 @@
     "title": "Your Gateway to Global Travel & Legal Solutions",
     "subtitle": "Navigating visas, immigration, and travel logistics with expert precision.",
     "cta": "Get Started Today",
-    "cta2": "Learn How We Help"
+    "cta2": "Learn How We Help",
+    "whatsapp": "Chat with us on WhatsApp",
+    "whatsappAria": "Chat with us on WhatsApp (opens in a new tab)"
   },
   "about": {
     "title": "Your Journey, Our Expertise.",
@@ -133,6 +135,8 @@
     "title": "Connect With Our Consulting Team",
     "description": "From visas to essential travel documents, we're here to make every step easier. Get in touch and let our team handle the details while you focus on your journey.",
     "contactVia": "You can also contact us via",
+    "whatsapp": "Chat with us on WhatsApp",
+    "whatsappAria": "Chat with us on WhatsApp (opens in a new tab)",
     "form": {
       "fullName": "Full Name",
       "fullNamePlaceholder": "John Doe",
@@ -162,6 +166,8 @@
     "followUs": "Follow Us",
     "rights": "All rights reserved.",
     "cta": "Contact Us",
-    "copyright": "Copyright©"
+    "copyright": "Copyright©",
+    "contactTitle": "Contact us",
+    "whatsappAria": "WhatsApp: chat with us (opens in a new tab)"
   }
 }
