@@ -80,14 +80,51 @@
           </ul>
 
           <!-- Map -->
+          <!-- Google loads only after a click: no Google requests or cookies before the visitor chooses. -->
           <div class="mt-10 overflow-hidden rounded border">
             <iframe
-              title="Office location"
-              src="https://www.google.com/maps?q=4%20Rue%20Ferdinand%20Laulanie,%2031100%20Toulouse&output=embed"
-              class="w-full h-[308px]"
-              loading="lazy"
+              v-if="showMap"
+              ref="mapFrame"
+              :title="$t('contact.map.title')"
+              :src="mapEmbedUrl"
+              class="block w-full h-[308px]"
               referrerpolicy="no-referrer-when-downgrade"
             />
+            <div
+              v-else
+              class="flex h-[308px] w-full flex-col items-center justify-center gap-4 bg-primary-100/40 px-6 text-center"
+            >
+              <span
+                class="flex size-12 items-center justify-center rounded-full border bg-base-white"
+              >
+                <IconsLocation />
+              </span>
+              <p class="text-base-black">
+                {{ CONTACT.address.streetAddress }},
+                {{ CONTACT.address.postalCode }}
+                {{ CONTACT.address.addressLocality }}
+              </p>
+              <CommonButton
+                type="button"
+                size="medium"
+                variant="outline"
+                color="primary"
+                @click="loadMap"
+              >
+                {{ $t("contact.map.show") }}
+              </CommonButton>
+              <a
+                :href="mapLinkUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-11 items-center text-sm text-primary-500 underline underline-offset-4 hover:text-primary-400"
+              >
+                {{ $t("contact.map.open") }}
+              </a>
+              <p class="max-w-sm text-xs text-base-black/70">
+                {{ $t("contact.map.notice") }}
+              </p>
+            </div>
           </div>
         </div>
 
@@ -243,6 +280,22 @@
 
 <script setup lang="ts">
 import { CONTACT } from "~/libs/constant/contact";
+
+const mapQuery = encodeURIComponent(
+  `${CONTACT.address.streetAddress}, ${CONTACT.address.postalCode} ${CONTACT.address.addressLocality}`,
+);
+const mapEmbedUrl = `https://www.google.com/maps?q=${mapQuery}&output=embed`;
+const mapLinkUrl = `https://www.google.com/maps/search/?api=1&query=${mapQuery}`;
+
+const showMap = ref(false);
+const mapFrame = ref<HTMLIFrameElement | null>(null);
+
+// The button disappears once clicked, so move keyboard focus to the map.
+const loadMap = async () => {
+  showMap.value = true;
+  await nextTick();
+  mapFrame.value?.focus();
+};
 
 const formData = reactive({
   fullName: "",

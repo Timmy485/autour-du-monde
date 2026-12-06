@@ -137,6 +137,12 @@
     "contactVia": "You can also contact us via",
     "whatsapp": "Chat with us on WhatsApp",
     "whatsappAria": "Chat with us on WhatsApp (opens in a new tab)",
+    "map": {
+      "show": "Show map",
+      "open": "Open in Google Maps",
+      "title": "Map of our office in Toulouse",
+      "notice": "Loading the map connects to Google, which may set cookies."
+    },
     "form": {
       "fullName": "Full Name",
       "fullNamePlaceholder": "John Doe",
