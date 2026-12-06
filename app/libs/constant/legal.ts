@@ -6,15 +6,19 @@
 //   string = the value to show.
 //
 // Contact details (address, phone, email) come from CONTACT, so they can't drift.
+// Checked against the public register (recherche-entreprises.api.gouv.fr) on 2026-12-06:
+// SIREN 950861518, nature juridique 1000 (entrepreneur individuel), no share capital.
 export const LEGAL = {
   /** Exact registered name. Sole trader: "First Last EI" (or "First Last, entrepreneur individuel"). Company: "Autour du Monde Consult SAS" etc. */
-  publisherName: null as string | null,
+  publisherName: "Anthony Osei-Agyei EI" as string | null,
+  /** Name the business trades under (not registered as a trade name in the register). */
+  tradeName: "Autour du Monde Consult" as string | false | null,
   /** Legal form, e.g. "Entreprise individuelle (micro-entreprise)", "SASU", "SARL". */
-  legalForm: null as string | null,
+  legalForm: "Entreprise individuelle (EI)" as string | null,
   /** Share capital, companies only, e.g. "1 000 €". false for a sole trader. */
-  shareCapital: null as string | false | null,
+  shareCapital: false as string | false | null,
   /** 14-digit SIRET of the Toulouse establishment. */
-  siret: null as string | null,
+  siret: "950 861 518 00013" as string | null,
   /** RCS registration, e.g. "RCS Toulouse 123 456 789". false if not registered with the RCS. */
   rcs: null as string | false | null,
   /** Intra-EU VAT number, e.g. "FR12 123456789". false if VAT-exempt (franchise en base). */

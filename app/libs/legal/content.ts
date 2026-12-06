@@ -27,6 +27,7 @@ export type LegalLocale = "en" | "fr";
 export const GAP_LABELS: Record<LegalLocale, Record<LegalKey, string>> = {
   en: {
     publisherName: "registered business name",
+    tradeName: "trading name",
     legalForm: "legal form",
     shareCapital: "share capital",
     siret: "SIRET number",
@@ -37,6 +38,7 @@ export const GAP_LABELS: Record<LegalLocale, Record<LegalKey, string>> = {
   },
   fr: {
     publisherName: "dénomination ou nom de l'entreprise",
+    tradeName: "nom commercial",
     legalForm: "forme juridique",
     shareCapital: "capital social",
     siret: "numéro SIRET",
@@ -60,6 +62,7 @@ export const LEGAL_NOTICE: Record<LegalLocale, LegalDoc> = {
           {
             list: [
               "{publisherName}",
+              { text: "Trading as: {tradeName}", when: "tradeName" },
               "Legal form: {legalForm}",
               { text: "Share capital: {shareCapital}", when: "shareCapital" },
               "Registered address: {address}",
@@ -129,6 +132,7 @@ export const LEGAL_NOTICE: Record<LegalLocale, LegalDoc> = {
           {
             list: [
               "{publisherName}",
+              { text: "Exerçant sous le nom : {tradeName}", when: "tradeName" },
               "Forme juridique : {legalForm}",
               { text: "Capital social : {shareCapital}", when: "shareCapital" },
               "Adresse : {address}",
