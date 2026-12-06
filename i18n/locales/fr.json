@@ -138,6 +138,12 @@
     "contactVia": "Vous pouvez également nous contacter via",
     "whatsapp": "Écrivez-nous sur WhatsApp",
     "whatsappAria": "Écrivez-nous sur WhatsApp (s’ouvre dans un nouvel onglet)",
+    "map": {
+      "show": "Afficher la carte",
+      "open": "Ouvrir dans Google Maps",
+      "title": "Carte de notre bureau à Toulouse",
+      "notice": "Le chargement de la carte vous connecte à Google, qui peut déposer des cookies."
+    },
     "form": {
       "fullName": "Nom complet",
       "fullNamePlaceholder": "Jean Dupont",
