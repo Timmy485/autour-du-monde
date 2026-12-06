@@ -158,7 +158,8 @@
       }
     },
     "success": "Thank you for contacting us! We'll get back to you shortly.",
-    "error": "Failed to send message. Please try again later."
+    "error": "Failed to send message. Please try again later.",
+    "rateLimited": "You’ve sent several messages in a short time. Please wait a few minutes, or reach us on WhatsApp."
   },
   "footer": {
     "description": "Your trusted partner for global travel and legal solutions.",
