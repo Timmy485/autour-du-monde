@@ -18,27 +18,39 @@
           {{ $t("hero.subtitle") }}
         </p>
 
-        <div
-          ref="ctaRef"
-          class="flex flex-col items-start gap-4 pt-2 min-[412px]:flex-row min-[412px]:items-center"
-        >
-          <CommonButton
-            size="medium"
-            variant="filled"
-            color="secondary"
-            @click="$router.push('#services')"
+        <div ref="ctaRef" class="flex flex-col items-start gap-3 pt-2">
+          <div
+            class="flex flex-col items-start gap-4 min-[412px]:flex-row min-[412px]:items-center"
           >
-            {{ $t("hero.cta") }}
-          </CommonButton>
+            <CommonButton
+              size="medium"
+              variant="filled"
+              color="secondary"
+              @click="$router.push('#services')"
+            >
+              {{ $t("hero.cta") }}
+            </CommonButton>
 
-          <CommonButton
-            size="medium"
-            variant="outline"
-            color="ghost"
-            @click="$router.push('#process')"
+            <CommonButton
+              size="medium"
+              variant="outline"
+              color="ghost"
+              @click="$router.push('#process')"
+            >
+              {{ $t("hero.cta2") }}
+            </CommonButton>
+          </div>
+
+          <a
+            :href="CONTACT.whatsappUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            :aria-label="$t('hero.whatsappAria')"
+            class="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-base-white/90 underline-offset-4 hover:text-base-white hover:underline"
           >
-            {{ $t("hero.cta2") }}
-          </CommonButton>
+            <IconsWhatsapp :size="22" />
+            {{ $t("hero.whatsapp") }}
+          </a>
         </div>
       </div>
 
@@ -72,6 +84,7 @@
 
 <script setup lang="ts">
 import { gsap } from "gsap";
+import { CONTACT } from "~/libs/constant/contact";
 
 const sectionRef = ref<HTMLElement | null>(null);
 const titleRef = ref<HTMLElement | null>(null);

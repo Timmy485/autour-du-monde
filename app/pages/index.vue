@@ -11,6 +11,8 @@
 </template>
 
 <script setup lang="ts">
+import { CONTACT } from "~/libs/constant/contact";
+
 const { t } = useI18n();
 const site = useSiteConfig();
 const siteUrl = site.url.replace(/\/$/, "");
@@ -34,7 +36,7 @@ useSeoMeta({
 });
 
 // Business details for Google and AI search (schema.org).
-// Keep in sync with the contact details shown in SectionsContact.
+// Contact details come from CONTACT, shared with SectionsContact and the footer.
 const structuredData = computed(() => ({
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
@@ -44,23 +46,16 @@ const structuredData = computed(() => ({
   url: siteUrl,
   logo: `${siteUrl}/images/white_logo.png`,
   image: ogImage,
-  email: "autourdumondeconsult@gmail.com",
-  telephone: "+33627475218",
+  email: CONTACT.email,
+  telephone: CONTACT.phone,
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "customer service",
-    telephone: "+33627475218",
-    email: "autourdumondeconsult@gmail.com",
+    telephone: CONTACT.phone,
+    email: CONTACT.email,
     availableLanguage: ["en", "fr"],
   },
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "4 Rue Ferdinand Laulanie",
-    postalCode: "31100",
-    addressLocality: "Toulouse",
-    addressRegion: "Occitanie",
-    addressCountry: "FR",
-  },
+  address: { "@type": "PostalAddress", ...CONTACT.address },
   areaServed: [
     { "@type": "Country", name: "France" },
     { "@type": "Country", name: "Ghana" },
