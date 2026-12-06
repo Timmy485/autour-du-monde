@@ -166,7 +166,9 @@
     },
     "success": "Merci de nous avoir contactés ! Nous vous répondrons dans les plus brefs délais.",
     "error": "Échec de l’envoi du message. Veuillez réessayer plus tard.",
-    "rateLimited": "Vous avez envoyé plusieurs messages en peu de temps. Merci de patienter quelques minutes ou de nous écrire sur WhatsApp."
+    "rateLimited": "Vous avez envoyé plusieurs messages en peu de temps. Merci de patienter quelques minutes ou de nous écrire sur WhatsApp.",
+    "privacyNotice": "Nous utilisons vos coordonnées uniquement pour répondre à votre demande. Consultez notre {link}.",
+    "privacyLink": "politique de confidentialité"
   },
   "footer": {
     "description": "Votre partenaire de confiance pour les voyages internationaux et les solutions juridiques.",
@@ -176,6 +178,19 @@
     "cta": "Nous contacter",
     "copyright": "Copyright©",
     "contactTitle": "Nous contacter",
-    "whatsappAria": "WhatsApp : écrivez-nous (s’ouvre dans un nouvel onglet)"
+    "whatsappAria": "WhatsApp : écrivez-nous (s’ouvre dans un nouvel onglet)",
+    "legalNotice": "Mentions légales",
+    "privacy": "Politique de confidentialité",
+    "legalNav": "Informations légales"
+  },
+  "legal": {
+    "lastUpdated": "Dernière mise à jour : {date}",
+    "draft": "Brouillon : les éléments marqués « À compléter » sont en cours de confirmation.",
+    "notice": {
+      "description": "Éditeur, hébergement et informations légales du site Autour du Monde Consult."
+    },
+    "privacy": {
+      "description": "Comment Autour du Monde Consult recueille, utilise et protège vos données personnelles, et comment exercer vos droits."
+    }
   }
 }

@@ -270,6 +270,22 @@
                     : $t("contact.form.submit")
                 }}
               </CommonButton>
+
+              <!-- GDPR art. 13: information at the point of collection -->
+              <i18n-t
+                keypath="contact.privacyNotice"
+                tag="p"
+                class="-mt-2 text-sm text-base-black/70"
+                scope="global"
+              >
+                <template #link>
+                  <NuxtLink
+                    :to="localePath('/privacy')"
+                    class="text-primary-500 underline underline-offset-4 hover:text-primary-400"
+                    >{{ $t("contact.privacyLink") }}</NuxtLink
+                  >
+                </template>
+              </i18n-t>
             </form>
           </div>
         </div>
@@ -280,6 +296,8 @@
 
 <script setup lang="ts">
 import { CONTACT } from "~/libs/constant/contact";
+
+const localePath = useLocalePath();
 
 const mapQuery = encodeURIComponent(
   `${CONTACT.address.streetAddress}, ${CONTACT.address.postalCode} ${CONTACT.address.addressLocality}`,

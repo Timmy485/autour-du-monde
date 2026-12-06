@@ -10,7 +10,7 @@
           alt="Autour du Monde Logo"
           loading="lazy"
           class="size-24"
-        />
+        >
         <!-- <NuxtImg
           src="/images/dark_logo.png"
           alt="Autour du Monde Logo"
@@ -24,7 +24,7 @@
             size="medium"
             variant="filled"
             color="secondary"
-            @click="$router.push('#contact')"
+            @click="$router.push(homeSection('#contact'))"
           >
             {{ $t("footer.cta") }}
           </CommonButton>
@@ -92,6 +92,26 @@
           {{ new Date().getFullYear() }} autourdumondeconsult
         </span>
 
+        <!-- Legal pages -->
+        <nav :aria-label="$t('footer.legalNav')">
+          <ul class="flex flex-wrap justify-center gap-x-6">
+            <li>
+              <NuxtLink
+                :to="localePath('/legal-notice')"
+                class="inline-flex min-h-11 items-center opacity-90 hover:underline underline-offset-4"
+                >{{ $t("footer.legalNotice") }}</NuxtLink
+              >
+            </li>
+            <li>
+              <NuxtLink
+                :to="localePath('/privacy')"
+                class="inline-flex min-h-11 items-center opacity-90 hover:underline underline-offset-4"
+                >{{ $t("footer.privacy") }}</NuxtLink
+              >
+            </li>
+          </ul>
+        </nav>
+
         <!-- Socials -->
         <div class="flex gap-2">
           <a
@@ -111,4 +131,7 @@
 
 <script setup lang="ts">
 import { CONTACT } from "~/libs/constant/contact";
+
+const localePath = useLocalePath();
+const homeSection = useHomeSection();
 </script>

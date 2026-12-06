@@ -1,14 +1,16 @@
 <template>
   <header class="relative w-full bg-base-white border-b border-primary-100">
     <div class="mx-auto max-w-7xl px-6 h-16 flex items-center justify-between">
-      <CommonLogo />
+      <NuxtLink :to="localePath('/')" aria-label="Autour du Monde Consult: home">
+        <CommonLogo />
+      </NuxtLink>
 
       <!-- Desktop nav -->
       <div class="hidden lg:flex items-center gap-5">
         <nav aria-label="Menu links" class="flex items-center gap-8">
-          <CommonNavLink to="#services">{{ $t("nav.services") }}</CommonNavLink>
-          <CommonNavLink to="#about">{{ $t("nav.about") }}</CommonNavLink>
-          <CommonNavLink to="#contact">{{ $t("nav.contact") }}</CommonNavLink>
+          <CommonNavLink :to="homeSection('#services')">{{ $t("nav.services") }}</CommonNavLink>
+          <CommonNavLink :to="homeSection('#about')">{{ $t("nav.about") }}</CommonNavLink>
+          <CommonNavLink :to="homeSection('#contact')">{{ $t("nav.contact") }}</CommonNavLink>
         </nav>
 
         <CommonLanguageSwitcher />
@@ -17,7 +19,7 @@
           size="medium"
           variant="filled"
           color="secondary"
-          @click="$router.push('#contact')"
+          @click="$router.push(homeSection('#contact'))"
         >
           {{ $t("nav.cta") }}
         </CommonButton>
@@ -45,21 +47,21 @@
             class="flex flex-col divide-y divide-[#E7E7E7]"
           >
             <CommonNavLink
-              to="#services"
+              :to="homeSection('#services')"
               class="py-4 !text-lg"
               @click="isMenuOpen = false"
             >
               {{ $t("nav.services") }}
             </CommonNavLink>
             <CommonNavLink
-              to="#about"
+              :to="homeSection('#about')"
               class="py-4 !text-lg"
               @click="isMenuOpen = false"
             >
               {{ $t("nav.about") }}
             </CommonNavLink>
             <CommonNavLink
-              to="#contact"
+              :to="homeSection('#contact')"
               class="py-4 !text-lg"
               @click="isMenuOpen = false"
             >
@@ -88,9 +90,11 @@
 <script setup lang="ts">
 const isMenuOpen = ref(false);
 const router = useRouter();
+const localePath = useLocalePath();
+const homeSection = useHomeSection();
 
 const handleMobileBooking = () => {
   isMenuOpen.value = false;
-  router.push("#contact");
+  router.push(homeSection("#contact"));
 };
 </script>

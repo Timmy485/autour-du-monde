@@ -11,10 +11,11 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed } from "vue";
+import type { RouteLocationRaw } from "vue-router";
 
 const props = defineProps<{
-  to: string
+  to: RouteLocationRaw
   theme?: 'light' | 'dark' | 'footer'
 }>()
 
