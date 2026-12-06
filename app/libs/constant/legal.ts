@@ -19,10 +19,10 @@ export const LEGAL = {
   shareCapital: false as string | false | null,
   /** 14-digit SIRET of the Toulouse establishment. */
   siret: "950 861 518 00013" as string | null,
-  /** RCS registration, e.g. "RCS Toulouse 123 456 789". false if not registered with the RCS. */
-  rcs: null as string | false | null,
-  /** Intra-EU VAT number, e.g. "FR12 123456789". false if VAT-exempt (franchise en base). */
-  vatNumber: null as string | false | null,
+  /** Register the business is entered in: RCS ("RCS Toulouse 123 456 789") or, for an EI outside the RCS, the RNE. */
+  registration: "Registre national des entreprises (RNE), SIREN 950 861 518" as string | false | null,
+  /** Intra-EU VAT number, e.g. "FR12 123456789". false if VAT-exempt (franchise en base): the page then says "TVA non applicable, art. 293 B du CGI". */
+  vatNumber: false as string | false | null,
   /** Person legally responsible for what the site publishes. */
   publicationDirector: "Anthony Osei-Agyei" as string | null,
   /** Consumer mediator: name, website and address. false until one is appointed. */

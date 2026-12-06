@@ -64,15 +64,18 @@ const lastUpdated = computed(() =>
   ),
 );
 
-// Lines and sections marked `when: key` are left out when LEGAL[key] is false.
+// Lines and sections marked `when: key` are left out when LEGAL[key] is false;
+// lines marked `unless: key` are shown only then.
 const applies = (when?: keyof typeof LEGAL) => !when || LEGAL[when] !== false;
 const lineText = (line: LegalLine) => (typeof line === "string" ? line : line.text);
-const lineApplies = (line: LegalLine) => typeof line === "string" || applies(line.when);
+const lineApplies = (line: LegalLine) =>
+  typeof line === "string" ||
+  ("when" in line ? applies(line.when) : LEGAL[line.unless] === false);
 
 const isListBlock = (b: LegalBlock): b is { list: LegalLine[] } =>
   typeof b === "object" && "list" in b;
 
-type Rendered =string | { list: string[] };
+type Rendered = string | { list: string[] };
 const isList = (block: Rendered): block is { list: string[] } =>
   typeof block !== "string";
 

@@ -5,10 +5,14 @@
 //                 a null LEGAL value shows as a "[TO COMPLETE]" marker
 //   [text](href)  a link; hrefs starting with "/" are localised internal links
 //
-// A block with `when: key` is left out when LEGAL[key] is false (not applicable).
+// A line with `when: key` is left out when LEGAL[key] is false (not applicable);
+// a line with `unless: key` is shown only when LEGAL[key] is false.
 import type { LegalKey } from "~/libs/constant/legal";
 
-export type LegalLine = string | { text: string; when: LegalKey };
+export type LegalLine =
+  | string
+  | { text: string; when: LegalKey }
+  | { text: string; unless: LegalKey };
 export type LegalBlock = LegalLine | { list: LegalLine[] };
 export interface LegalSection {
   title: string;
@@ -31,7 +35,7 @@ export const GAP_LABELS: Record<LegalLocale, Record<LegalKey, string>> = {
     legalForm: "legal form",
     shareCapital: "share capital",
     siret: "SIRET number",
-    rcs: "RCS registration",
+    registration: "business register entry",
     vatNumber: "VAT number",
     publicationDirector: "publication director",
     mediator: "consumer mediator",
@@ -42,7 +46,7 @@ export const GAP_LABELS: Record<LegalLocale, Record<LegalKey, string>> = {
     legalForm: "forme juridique",
     shareCapital: "capital social",
     siret: "numéro SIRET",
-    rcs: "immatriculation RCS",
+    registration: "immatriculation",
     vatNumber: "numéro de TVA",
     publicationDirector: "directeur de la publication",
     mediator: "médiateur de la consommation",
@@ -67,8 +71,12 @@ export const LEGAL_NOTICE: Record<LegalLocale, LegalDoc> = {
               { text: "Share capital: {shareCapital}", when: "shareCapital" },
               "Registered address: {address}",
               "SIRET: {siret}",
-              { text: "Registration: {rcs}", when: "rcs" },
+              { text: "Registration: {registration}", when: "registration" },
               { text: "VAT number: {vatNumber}", when: "vatNumber" },
+              {
+                text: "VAT: not applicable, article 293 B of the French Tax Code (CGI)",
+                unless: "vatNumber",
+              },
               "Phone: {phone}",
               "Email: {email}",
             ],
@@ -137,8 +145,9 @@ export const LEGAL_NOTICE: Record<LegalLocale, LegalDoc> = {
               { text: "Capital social : {shareCapital}", when: "shareCapital" },
               "Adresse : {address}",
               "SIRET : {siret}",
-              { text: "Immatriculation : {rcs}", when: "rcs" },
+              { text: "Immatriculation : {registration}", when: "registration" },
               { text: "N° de TVA intracommunautaire : {vatNumber}", when: "vatNumber" },
+              { text: "TVA non applicable, article 293 B du CGI", unless: "vatNumber" },
               "Téléphone : {phone}",
               "E-mail : {email}",
             ],
