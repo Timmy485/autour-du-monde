@@ -1,12 +1,14 @@
 <template>
-  <transition mode="out-in" @enter="onEnter" @after-enter="onAfterEnter">
-    <div
-      :key="route.fullPath"
-      class="flex flex-col flex-1"
-    >
-      <slot />
-    </div>
-  </transition>
+  <!--
+    No keyed <transition> here: keying on the route (fullPath includes the #hash)
+    remounted the page on every anchor click, and mode="out-in" unmounted the old
+    page (dropping its useHead/useSeoMeta tags) a frame before mounting the new one.
+    In throttled/background tabs that frame can stall, leaving the page without its
+    meta description and JSON-LD. NuxtPage already remounts pages on real route changes.
+  -->
+  <div class="flex flex-col flex-1">
+    <slot />
+  </div>
 
   <!-- CUSTOM PAGE TRANSITION -->
   <client-only>
@@ -27,6 +29,8 @@ import useAppStore from "~/store/useAppStore";
 
 const route = useRoute();
 const { hook } = useNuxtApp();
+// Path of the page currently shown; hash-only changes (#services) keep the same path.
+let currentPath = route.path;
 const lenis = useLenis();
 const $store = shallowRef<ReturnType<typeof useAppStore> | null>(null);
 
@@ -34,16 +38,18 @@ tryOnMounted(() => {
   $store.value = useAppStore();
 });
 
-const onAfterEnter = async () => {
-  await nextTick();
+// Scroll to the top only when a different page is shown (e.g. / -> /fr),
+// not when an in-page anchor link changes the hash.
+const scrollToTopOnPageChange = async () => {
+  if (route.path === currentPath) return;
+  currentPath = route.path;
+  if (route.hash) return; // let the router scroll to the anchor instead
 
+  await nextTick();
   if (lenis.value) {
-    await nextTick();
     lenis.value.scrollTo(0, { immediate: true, force: true });
   }
 };
-
-const onEnter = async (e: Element, done: () => void) => done();
 
 const $transition = ref<HTMLElement | null>(null);
 
@@ -54,6 +60,7 @@ hook("page:start", () => {
 hook("page:finish", () => {
   setTimeout(async () => {
     await nextTick();
+    await scrollToTopOnPageChange();
     $store.value?.enable();
 
     gsap.to($transition.value, {
