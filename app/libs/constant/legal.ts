@@ -1,0 +1,42 @@
+// Business details shown on the legal notice and privacy policy pages.
+//
+//   null   = still to complete: the page shows a visible "[TO COMPLETE]" marker
+//            and is kept out of search results (noindex) until every gap is filled.
+//   false  = does not apply to this business: the line is left out.
+//   string = the value to show.
+//
+// Contact details (address, phone, email) come from CONTACT, so they can't drift.
+export const LEGAL = {
+  /** Exact registered name. Sole trader: "First Last EI" (or "First Last, entrepreneur individuel"). Company: "Autour du Monde Consult SAS" etc. */
+  publisherName: null as string | null,
+  /** Legal form, e.g. "Entreprise individuelle (micro-entreprise)", "SASU", "SARL". */
+  legalForm: null as string | null,
+  /** Share capital, companies only, e.g. "1 000 €". false for a sole trader. */
+  shareCapital: null as string | false | null,
+  /** 14-digit SIRET of the Toulouse establishment. */
+  siret: null as string | null,
+  /** RCS registration, e.g. "RCS Toulouse 123 456 789". false if not registered with the RCS. */
+  rcs: null as string | false | null,
+  /** Intra-EU VAT number, e.g. "FR12 123456789". false if VAT-exempt (franchise en base). */
+  vatNumber: null as string | false | null,
+  /** Person legally responsible for what the site publishes. */
+  publicationDirector: "Anthony Osei-Agyei" as string | null,
+  /** Consumer mediator: name, website and address. false until one is appointed. */
+  mediator: null as string | false | null,
+  /** Date the pages were last reviewed (YYYY-MM-DD). */
+  lastUpdated: "2026-12-06",
+} as const;
+
+export type LegalKey = Exclude<keyof typeof LEGAL, "lastUpdated">;
+
+/** Website host, required by LCEN art. 1-1. */
+export const HOST = {
+  name: "Netlify, Inc.",
+  address: "101 2nd Street, Suite 575, San Francisco, CA 94105, USA",
+  phone: "+1 415 691 1573",
+  website: "https://www.netlify.com",
+} as const;
+
+/** True while any LEGAL value is still null (a "[TO COMPLETE]" marker is showing). */
+export const legalHasGaps = () =>
+  (Object.keys(LEGAL) as (keyof typeof LEGAL)[]).some((k) => LEGAL[k] === null);
