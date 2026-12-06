@@ -26,7 +26,8 @@ export const LEGAL = {
   /** Person legally responsible for what the site publishes. */
   publicationDirector: "Anthony Osei-Agyei" as string | null,
   /** Consumer mediator: name, website and address. false until one is appointed. */
-  mediator: null as string | false | null,
+  // false for now: Anthony is to sign up with an approved mediator (Consumer Code L.612-1), then put its name, website and address here.
+  mediator: false as string | false | null,
   /** Date the pages were last reviewed (YYYY-MM-DD). */
   lastUpdated: "2026-12-06",
 } as const;
