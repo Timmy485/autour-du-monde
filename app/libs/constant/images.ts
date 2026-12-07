@@ -36,7 +36,8 @@ export const IMAGES = {
     "widths": [
       640,
       1024,
-      1600
+      1600,
+      2048
     ],
     "fallback": "/images/optimized/testimonials-1024.jpg"
   },

@@ -16,15 +16,15 @@ const MANIFEST = "app/libs/constant/images.ts";
 
 /**
  * widths: candidate widths in px (capped at the original's width).
- * quality: AVIF/WebP quality; the JPEG fallback uses `quality + 10`.
+ * quality: AVIF quality (default 65); WebP uses `quality + 15` (max 90), the JPEG fallback `quality + 20` (max 90).
  * fallback: width of the single JPEG/PNG fallback for browsers without AVIF/WebP.
  */
 const IMAGES = {
   consultation: { file: "consultation.jpg", widths: [400, 640, 960], fallback: 640 },
   "home-about": { file: "home-about.jpg", widths: [520, 800, 1040], fallback: 800 },
   "our-process": { file: "our-process.jpg", widths: [480, 720, 960], fallback: 720 },
-  // Behind a 60% dark overlay, so it tolerates lower quality.
-  testimonials: { file: "testimonials.jpg", widths: [640, 1024, 1600], quality: 45, fallback: 1024 },
+  // Full-width background behind a 60% dark overlay: 2048 covers large and high-density screens.
+  testimonials: { file: "testimonials.jpg", widths: [640, 1024, 1600, 2048], quality: 55, fallback: 1024 },
   anthony: { file: "anthony.jpg", widths: [400, 640, 960], fallback: 640 },
   mawuena: { file: "mawuena.jpg", widths: [400, 640, 960], fallback: 640 },
   timmy: { file: "timmy.jpg", widths: [400, 640, 853], fallback: 640 },
@@ -40,7 +40,7 @@ const manifest = {};
 for (const [name, cfg] of Object.entries(IMAGES)) {
   const input = sharp(path.join(SRC, cfg.file)).rotate(); // apply EXIF orientation
   const { width: srcW, height: srcH } = await input.metadata();
-  const quality = cfg.quality ?? 55;
+  const quality = cfg.quality ?? 65;
   const widths = [...new Set(cfg.widths.map((w) => Math.min(w, srcW)))];
   const fallbackW = Math.min(cfg.fallback, srcW);
   const fallbackExt = cfg.png ? "png" : "jpg";
@@ -48,12 +48,12 @@ for (const [name, cfg] of Object.entries(IMAGES)) {
   for (const w of widths) {
     const resized = input.clone().resize({ width: w, withoutEnlargement: true });
     await resized.clone().avif({ quality, effort: 6 }).toFile(`${OUT}/${name}-${w}.avif`);
-    await resized.clone().webp({ quality: quality + 15, effort: 6 }).toFile(`${OUT}/${name}-${w}.webp`);
+    await resized.clone().webp({ quality: Math.min(quality + 15, 90), effort: 6 }).toFile(`${OUT}/${name}-${w}.webp`);
   }
   const fb = input.clone().resize({ width: fallbackW, withoutEnlargement: true });
   await (cfg.png
     ? fb.png({ compressionLevel: 9, palette: true })
-    : fb.jpeg({ quality: quality + 20, mozjpeg: true })
+    : fb.jpeg({ quality: Math.min(quality + 20, 90), mozjpeg: true })
   ).toFile(`${OUT}/${name}-${fallbackW}.${fallbackExt}`);
 
   manifest[name] = {
