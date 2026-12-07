@@ -1,9 +1,12 @@
 <template>
   <section class="relative py-16">
     <!-- Background image -->
-    <div
-      class="absolute inset-0 bg-cover bg-center"
-      style="background-image: url(/images/testimonials.jpg)"
+    <CommonPicture
+      name="testimonials"
+      alt=""
+      sizes="100vw"
+      class="absolute inset-0"
+      img-class="h-full w-full object-cover object-center"
     />
 
     <!-- Overlay -->

@@ -1,7 +1,7 @@
 <template>
   <header class="relative w-full bg-base-white border-b border-primary-100">
     <div class="mx-auto max-w-7xl px-6 h-16 flex items-center justify-between">
-      <NuxtLink :to="localePath('/')" aria-label="Autour du Monde Consult: home">
+      <NuxtLink :to="localePath('/')">
         <CommonLogo />
       </NuxtLink>
 

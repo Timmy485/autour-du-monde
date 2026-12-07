@@ -4,7 +4,7 @@
   >
     <img
       src="/images/globe.png"
-      alt="Around the world icon"
+      alt=""
       class="size-8 object-cover"
     >
     <span>{{ label }}</span>
