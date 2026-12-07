@@ -39,7 +39,7 @@ const team = computed(() => [
   {
     name: t("team.members.anthony.name"),
     position: t("team.members.anthony.position"),
-    image: "/images/anthony.jpg",
+    image: "anthony" as const,
     bio: t("team.members.anthony.bio"),
     socials: [
       {
@@ -59,7 +59,7 @@ const team = computed(() => [
   {
     name: t("team.members.mawuena.name"),
     position: t("team.members.mawuena.position"),
-    image: "/images/mawuena.jpg",
+    image: "mawuena" as const,
     bio: t("team.members.mawuena.bio"),
     socials: [
       {
@@ -79,7 +79,7 @@ const team = computed(() => [
   {
     name: t("team.members.timothy.name"),
     position: t("team.members.timothy.position"),
-    image: "/images/timmy.jpg",
+    image: "timmy" as const,
     bio: t("team.members.timothy.bio"),
     socials: [
       {

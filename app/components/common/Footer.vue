@@ -5,18 +5,14 @@
       <div
         class="grid grid-cols-1 md:grid-cols-2 justify-between items-center gap-8 mb-8"
       >
-        <img
-          src="assets/images/dark_logo.png"
-          alt="Autour du Monde Logo"
-          loading="lazy"
-          class="size-24"
-        >
-        <!-- <NuxtImg
-          src="/images/dark_logo.png"
-          alt="Autour du Monde Logo"
-          class="size-24"
-          priority
-        /> -->
+        <CommonPicture
+          name="dark-logo"
+          alt="Autour du Monde Consult"
+          sizes="96px"
+          :width="96"
+          :height="96"
+          img-class="size-24"
+        />
 
         <!-- CTA -->
         <div class="flex md:justify-end">

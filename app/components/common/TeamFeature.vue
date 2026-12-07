@@ -6,18 +6,12 @@
     <div
       class="relative h-[20rem] sm:h-[22rem] md:h-[26rem] lg:h-[34rem] rounded-xl overflow-hidden"
     >
-      <img
-        :src="member.image"
+      <CommonPicture
+        :name="member.image"
         :alt="member.name"
-        loading="lazy"
-        class="absolute inset-0 h-full w-full object-cover object-top"
-      >
-      <!-- <NuxtImg
-        :src="member.image"
-        :alt="member.name"
-        format="webp"
-        class="absolute inset-0 h-full w-full object-cover object-top"
-      /> -->
+        sizes="(min-width: 1024px) 420px, (min-width: 768px) 320px, calc(100vw - 48px)"
+        img-class="absolute inset-0 h-full w-full object-cover object-top"
+      />
     </div>
 
     <!-- Content -->
@@ -75,11 +69,13 @@
 </template>
 
 <script setup lang="ts">
+import type { ImageName } from "~/libs/constant/images";
+
 defineProps<{
   member: {
     name: string;
     position: string;
-    image: string;
+    image: ImageName;
     bio: string;
     socials: { label: string; url: string }[];
   };

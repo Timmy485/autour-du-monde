@@ -11,7 +11,8 @@
     "team": "Équipe",
     "contact": "Contact",
     "faq": "FAQ",
-    "cta": "Réserver une consultation"
+    "cta": "Réserver une consultation",
+    "logoAlt": "Autour du Monde Consult, accueil"
   },
   "hero": {
     "title": "Votre passerelle vers les voyages internationaux et les solutions juridiques",
@@ -19,7 +20,8 @@
     "cta": "Commencer dès aujourd’hui",
     "cta2": "Découvrir comment nous aidons",
     "whatsapp": "Écrivez-nous sur WhatsApp",
-    "whatsappAria": "Écrivez-nous sur WhatsApp (s’ouvre dans un nouvel onglet)"
+    "whatsappAria": "Écrivez-nous sur WhatsApp (s’ouvre dans un nouvel onglet)",
+    "imageAlt": "Une personne souriante à son bureau, avec un ordinateur et un téléphone"
   },
   "about": {
     "title": "Votre parcours, notre expertise.",
@@ -38,7 +40,8 @@
         "text": "aidant nos clients à avancer avec confiance."
       }
     },
-    "cta": "Réserver une consultation"
+    "cta": "Réserver une consultation",
+    "imageAlt": "Préparatifs de voyage sur une carte : passeport, petite tour Eiffel, appareil photo et chapeau de paille"
   },
   "services": {
     "title": "Un accompagnement qui vous fait sentir chez vous, même loin",
@@ -91,7 +94,8 @@
     "followUp": {
       "title": "Suivi",
       "description": "Nous assurons le suivi et vous tenons informé à chaque étape."
-    }
+    },
+    "imageAlt": "Deux personnes étudient un dossier ensemble sur un ordinateur portable"
   },
   "team": {
     "title": "Nos experts, vos partenaires",

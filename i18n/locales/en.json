@@ -10,7 +10,8 @@
     "services": "Services",
     "team": "Team",
     "contact": "Contact",
-    "cta": "Book Consultation"
+    "cta": "Book Consultation",
+    "logoAlt": "Autour du Monde Consult, home"
   },
   "hero": {
     "title": "Your Gateway to Global Travel & Legal Solutions",
@@ -18,7 +19,8 @@
     "cta": "Get Started Today",
     "cta2": "Learn How We Help",
     "whatsapp": "Chat with us on WhatsApp",
-    "whatsappAria": "Chat with us on WhatsApp (opens in a new tab)"
+    "whatsappAria": "Chat with us on WhatsApp (opens in a new tab)",
+    "imageAlt": "Smiling consultant at a desk with a computer and phone"
   },
   "about": {
     "title": "Your Journey, Our Expertise.",
@@ -37,7 +39,8 @@
         "text": "helping clients navigate their journey with confidence."
       }
     },
-    "cta": "Book a Consultation"
+    "cta": "Book a Consultation",
+    "imageAlt": "Travel essentials on a map: a passport, a small Eiffel Tower, a camera and a sun hat"
   },
   "services": {
     "title": "Support That Feels Like Home, Even When You're Far From It",
@@ -90,7 +93,8 @@
     "followUp": {
       "title": "Follow-up",
       "description": "We track progress and keep you informed every step."
-    }
+    },
+    "imageAlt": "Two people going through a file together on a laptop"
   },
   "team": {
     "title": "Our Experts, Your Partners",
